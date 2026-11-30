@@ -121,6 +121,8 @@ MUXPOON_REAL_TMUX=1 bats test
 
 The first line uses a recording stub in place of tmux. The second also starts real servers and presses real keys, so keep it to a container or CI.
 
+`ci/check.sh` runs shellcheck and then `bats test`. CI runs it with `MUXPOON_REAL_TMUX=1`. `.githooks/pre-push` runs it before every push without the real-tmux tests, per dotfiles `~/.local/src/docs/ci.md` speed lever 3.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
