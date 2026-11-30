@@ -22,4 +22,5 @@ while read -r _lref lsha _rref _rsha; do
     fi
 done
 [ "$run" = 1 ] || exit 0
+[ -z "$(git status --porcelain)" ] || echo "pre-push: the working tree has uncommitted changes; the checks read them, not the pushed commit" >&2
 exec ci/check.sh
